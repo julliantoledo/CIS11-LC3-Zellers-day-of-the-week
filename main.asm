@@ -17,9 +17,17 @@
 	ST R0, XMONTH 			;Store a copy of month input (usual month)
 
 	;Compute Zeller  month.
-	;m=(x+21)%12+1
+	ADD R1, R0, #-2			;Test if input is Jan or Feb
+	BRp MINUS2				;Mar-Dec goes through different process for zellers month.
 
-	ST R0, ZMONTH			;Store Zeller month
+	ADD R0, R0, #10  		;Jan and Feb case	
+	BR MONTH_DONE
+
+MINUS2
+	ADD R0, R0, #-2			;Mar-Dec cases	
+
+MONTH_DONE
+	ST R0, ZMONTH			;Store Zeller month. Both cases end here after conversion.
 
 ;Get year
 	LDI R1, YEAR_IN 		;Input value for year, use previous year if Jan or Feb for Zeller
